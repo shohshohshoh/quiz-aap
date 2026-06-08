@@ -1,0 +1,304 @@
+/* ===== リセット ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== ベース ===== */
+body {
+  font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+  background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* ===== 画面切り替え ===== */
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 540px;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ===== カード ===== */
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 48px 40px 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== スタート画面 ===== */
+.logo {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 1.75rem;
+  color: #1a202c;
+  text-align: center;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.subtitle {
+  text-align: center;
+  color: #718096;
+  font-size: 0.9rem;
+  margin-bottom: 36px;
+}
+
+/* ===== プログレス ===== */
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.progress-bar {
+  flex: 1;
+  background: #e2e8f0;
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+.question-number {
+  font-size: 0.8rem;
+  color: #a0aec0;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* ===== 問題文 ===== */
+.question-text {
+  font-size: 1.1rem;
+  color: #1a202c;
+  line-height: 1.75;
+  margin-bottom: 24px;
+  font-weight: 700;
+  min-height: 60px;
+}
+
+/* ===== 選択肢 ===== */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.choice-btn {
+  background: #f7fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  color: #2d3748;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.choice-btn:hover:not(:disabled) {
+  background: #ebf4ff;
+  border-color: #667eea;
+  transform: translateX(4px);
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+/* 正解（選択した） */
+.choice-btn.correct {
+  background: #f0fff4;
+  border-color: #48bb78;
+  color: #276749;
+}
+
+/* 不正解（選択した誤答） */
+.choice-btn.incorrect {
+  background: #fff5f5;
+  border-color: #fc8181;
+  color: #9b2c2c;
+}
+
+/* 正解を示す（誤答時） */
+.choice-btn.reveal {
+  background: #f0fff4;
+  border-color: #48bb78;
+  color: #276749;
+}
+
+/* ===== フィードバック ===== */
+.feedback {
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-top: 16px;
+}
+
+.feedback.hidden {
+  display: none;
+}
+
+.feedback.correct-fb {
+  background: #f0fff4;
+  border: 1.5px solid #48bb78;
+}
+
+.feedback.incorrect-fb {
+  background: #fff5f5;
+  border: 1.5px solid #fc8181;
+}
+
+.feedback-text {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.feedback.correct-fb .feedback-text {
+  color: #276749;
+}
+
+.feedback.incorrect-fb .feedback-text {
+  color: #c53030;
+}
+
+.explanation {
+  font-size: 0.88rem;
+  color: #4a5568;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+/* ===== ボタン ===== */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  font-weight: 700;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #3b82f6;
+  border: 2px solid #3b82f6;
+  font-weight: 700;
+}
+
+.btn-outline:hover {
+  background: #eff6ff;
+  transform: translateY(-1px);
+}
+
+.btn-outline:active {
+  transform: translateY(0);
+}
+
+/* ===== 結果画面 ===== */
+h2 {
+  font-size: 1.6rem;
+  color: #1a202c;
+  text-align: center;
+  margin-bottom: 32px;
+  font-weight: 800;
+}
+
+.score-display {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.score-number {
+  display: block;
+  font-size: 5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.score-denom {
+  display: block;
+  font-size: 0.95rem;
+  color: #718096;
+  margin-top: 4px;
+}
+
+.score-message {
+  text-align: center;
+  font-size: 1rem;
+  color: #4a5568;
+  margin-bottom: 36px;
+  line-height: 1.65;
+  font-weight: 600;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 480px) {
+  .card {
+    padding: 32px 20px 28px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .question-text {
+    font-size: 1rem;
+  }
+
+  .score-number {
+    font-size: 4rem;
+  }
+}
